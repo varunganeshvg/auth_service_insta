@@ -36,13 +36,46 @@ public class OtpService {
         otpRequest.setIdetifier(identifier);
         otpRequest.setOtp_hash(hashedOtp);
         otpRequest.setUsed(false);
-        otpRequest.setCreated_at(LocalDateTime.now());
-        otpRequest.setExpires_at(LocalDateTime.now().plusMinutes(5));
+        otpRequest.setCreatedat(LocalDateTime.now());
+        otpRequest.setExpiresat(LocalDateTime.now().plusMinutes(5));
 
         // 4️⃣ Save to database
         otpRequestRepository.save(otpRequest);
 
         // 5️⃣ Return OTP (TEMPORARY – only for testing)
         return otpString;
+    }
+    
+    public boolean verifyOtp(String identifier, String otp) {
+
+        OtpRequest otpRequest = otpRequestRepository
+                .findTopByIdentifierOrderByCreatedatDesc(identifier)
+                .orElseThrow(() -> new RuntimeException("OTP not found"));
+
+        // 1️⃣ Check if already used
+        if (otpRequest.isUsed()) {
+            throw new RuntimeException("OTP already used");
+        }
+
+        // 2️⃣ Check expiry
+        if (otpRequest.getExpiresat().isBefore(LocalDateTime.now())) {
+            throw new RuntimeException("OTP expired");
+        }
+
+        // 3️⃣ Check OTP match
+        boolean matches = passwordEncoder.matches(
+                otp,
+                otpRequest.getOtp_hash()
+        );
+
+        if (!matches) {
+            throw new RuntimeException("Invalid OTP");
+        }
+
+        // 4️⃣ Mark OTP as used
+        otpRequest.setUsed(true);
+        otpRequestRepository.save(otpRequest);
+
+        return true;
     }
 }

@@ -19,9 +19,9 @@ public class OtpRequest {
 	private Long id;
 	private String identifier;
 	private String otp_hash;
-	private LocalDateTime expires_at;
+	private LocalDateTime expiresat;
 	private boolean isUsed;
-	private LocalDateTime created_at;
+	private LocalDateTime createdat;
 	
 	
 	public String getIdetifier() {
@@ -36,11 +36,11 @@ public class OtpRequest {
 	public void setOtp_hash(String otp_hash) {
 		this.otp_hash = otp_hash;
 	}
-	public LocalDateTime getExpires_at() {
-		return expires_at;
+	public LocalDateTime getExpiresat() {
+		return expiresat;
 	}
-	public void setExpires_at(LocalDateTime expires_at) {
-		this.expires_at = expires_at;
+	public void setExpiresat(LocalDateTime expiresat) {
+		this.expiresat = expiresat;
 	}
 	public boolean isUsed() {
 		return isUsed;
@@ -48,11 +48,11 @@ public class OtpRequest {
 	public void setUsed(boolean isUsed) {
 		this.isUsed = isUsed;
 	}
-	public LocalDateTime getCreated_at() {
-		return created_at;
+	public LocalDateTime getCreatedat() {
+		return createdat;
 	}
-	public void setCreated_at(LocalDateTime created_at) {
-		this.created_at = created_at;
+	public void setCreatedat(LocalDateTime createdat) {
+		this.createdat = createdat;
 	}
 	
 	
